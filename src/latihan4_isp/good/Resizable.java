@@ -1,4 +1,7 @@
 package latihan4_isp.good;
 
-public class Resizable {
+public interface Resizable {
+    // Capability: Resizing
+    // Specific to Images
+    void resize(int width, int height);
 }

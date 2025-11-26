@@ -1,4 +1,7 @@
 package latihan4_isp.good;
 
-public class Printable {
+public interface Printable {
+    // Capability: Printing document
+    // Images in this system cannot be printed directly
+    void print();
 }

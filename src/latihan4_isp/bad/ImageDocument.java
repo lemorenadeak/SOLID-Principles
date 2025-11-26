@@ -1,4 +1,38 @@
 package latihan4_isp.bad;
 
-public class ImageDocument {
+public class ImageDocument implements Document {
+    private String filename;
+
+    public ImageDocument(String filename) {
+        this.filename = filename;
+    }
+
+    @Override
+    public void read() {
+        System.out.println("[IMAGE] Reading image: " + filename);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        System.out.println("[IMAGE] Resizing image: " + filename + " to " + width + "x" + height);
+    }
+
+    // === VIOLATIONS START HERE ===
+    // Image is forced to implement logic for text documents
+
+    @Override
+    public void edit(String content) {
+        throw new UnsupportedOperationException("Image documents cannot be edited with text");
+    }
+
+    @Override
+    public void print() {
+        // In this specific system context, images are not printable directly
+        throw new UnsupportedOperationException("Image documents cannot be printed");
+    }
+
+    @Override
+    public void calculate(String formula) {
+        throw new UnsupportedOperationException("Image documents cannot calculate");
+    }
 }

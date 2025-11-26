@@ -1,22 +1,19 @@
 package latihan4_isp.bad;
 
-// FAT INTERFACE - Interface yang terlalu besar
-// Memaksa semua document type untuk implement semua method
-// Padahal tidak semua document butuh semua capability
 public interface Document {
 
-    // Capability 1: Reading (semua document butuh)
+    // Everyone needs this
     void read();
 
-    // Capability 2: Editing (hanya Word & Spreadsheet butuh)
+    // Only Word & Spreadsheet need this
     void edit(String content);
 
-    // Capability 3: Printing (PDF, Word, Spreadsheet butuh, Image tidak)
+    // PDF, Word, Spreadsheet need this. Image does NOT.
     void print();
 
-    // Capability 4: Calculate (hanya Spreadsheet butuh)
+    // Only Spreadsheet needs this
     void calculate(String formula);
 
-    // Capability 5: Resize (hanya Image butuh)
+    // Only Image needs this
     void resize(int width, int height);
 }
